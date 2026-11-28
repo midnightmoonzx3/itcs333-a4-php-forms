@@ -26,19 +26,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!validate_required($name)) {
         $errors['name'] = 'Name is required.';
     } elseif (!validate_length(trim($name), 2, 60)) {
-        $errors['name'] = 'Name must be between 2 and 60 characters.';
+        $errors['name'] = 'ERROR: Name must be between 2 and 60 characters.';
     }
 
     if (!validate_required($email)) {
         $errors['email'] = 'Email is required.';
     } elseif (!validate_email(trim($email))) {
-        $errors['email'] = 'Please enter a valid email address.';
+        $errors['email'] = 'ERROR: Please enter a valid email address.';
     }
 
     if (!validate_required($message)) {
         $errors['message'] = 'Message is required.';
     } elseif (!validate_length(trim($message), 10, 1000)) {
-        $errors['message'] = 'Message must be between 10 and 1000 characters.';
+        $errors['message'] = 'ERROR: Message must be between 10 and 1000 characters.';
     }
 
     if (empty($errors)) {
